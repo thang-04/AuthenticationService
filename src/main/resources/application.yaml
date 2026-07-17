@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: AuthenticationService
+
+  datasource:
+    url: ${APP_DB_URL:jdbc:mysql://localhost:3308/authprofile}
+    username: ${APP_DB_USERNAME:auth}
+    password: ${APP_DB_PASSWORD:auth}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/capstone}
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            client-id: ${KEYCLOAK_BFF_CLIENT_ID:auth-bff}
+            client-secret: ${KEYCLOAK_BFF_CLIENT_SECRET:cLfCX3Vud8HtX3EoJdOcqFHSVOm55HAG}
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+
+# Cấu hình gọi Keycloak Admin API (dùng cho /register)
+keycloak:
+  admin:
+    server-url: ${KEYCLOAK_SERVER_URL:http://localhost:8081}
+    realm: ${KEYCLOAK_REALM:capstone}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:auth-admin}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:i4m2564khDQkDGfLwt8flJiRnAM5AVZO}
+    default-role: ROLE_USER
+
+# Cấu hình riêng của ứng dụng
+app:
+  spa:
+    base-url: ${APP_SPA_BASE_URL:http://localhost:5173}
+
+logging:
+  level:
+    org.springframework.security: INFO

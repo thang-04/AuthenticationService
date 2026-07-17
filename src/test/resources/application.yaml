@@ -1,0 +1,48 @@
+# Cấu hình test: chạy offline, không cần MySQL hay Keycloak.
+spring:
+  datasource:
+    url: jdbc:h2:mem:authprofile;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  security:
+    oauth2:
+      client:
+        # Khai báo endpoint tường minh (không dùng issuer-uri) để tránh OIDC discovery gọi mạng khi khởi động.
+        provider:
+          keycloak:
+            authorization-uri: http://localhost:8081/realms/capstone/protocol/openid-connect/auth
+            token-uri: http://localhost:8081/realms/capstone/protocol/openid-connect/token
+            jwk-set-uri: http://localhost:8081/realms/capstone/protocol/openid-connect/certs
+            user-info-uri: http://localhost:8081/realms/capstone/protocol/openid-connect/userinfo
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            client-id: test-client
+            client-secret: test-secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+            scope:
+              - openid
+              - profile
+              - email
+
+keycloak:
+  admin:
+    server-url: http://localhost:8081
+    realm: capstone
+    client-id: test-admin
+    client-secret: test-secret
+    default-role: ROLE_USER
+
+app:
+  spa:
+    base-url: http://localhost:5173

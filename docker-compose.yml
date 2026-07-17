@@ -1,0 +1,61 @@
+# Infra local cho AuthenticationService (dev only).
+#   keycloak -> http://localhost:8081   (Identity Provider)
+#   app-db   -> localhost:3306          (MySQL cho profile DB của service)
+#   kc-db    -> nội bộ (MySQL cho Keycloak)
+services:
+  kc-db:
+    image: mysql:8
+    container_name: auth-kc-db
+    environment:
+      MYSQL_DATABASE: keycloak
+      MYSQL_USER: keycloak
+      MYSQL_PASSWORD: keycloak
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - kc-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: auth-keycloak
+    command: start-dev
+    environment:
+      KC_DB: mysql
+      KC_DB_URL: jdbc:mysql://kc-db:3306/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8081:8080"
+    depends_on:
+      kc-db:
+        condition: service_healthy
+
+  app-db:
+    image: mysql:8
+    container_name: auth-app-db
+    environment:
+      MYSQL_DATABASE: authprofile
+      MYSQL_USER: auth
+      MYSQL_PASSWORD: auth
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      # Host 3308 để tránh đụng MySQL native (3306) và MySQL của project khác (3307).
+      - "3308:3306"
+    volumes:
+      - app-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kc-db-data: {}
+  app-db-data: {}
