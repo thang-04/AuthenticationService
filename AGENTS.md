@@ -2,6 +2,15 @@
 
 This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
 
+## Detailed docs
+
+`docs/` holds the full flow/context reference — read the relevant one before non-trivial work:
+- `docs/architecture.md` — BFF layers, request lifecycle, design decisions.
+- `docs/auth-flows.md` — login / register / logout / session / RBAC in detail.
+- `docs/local-development.md` — setup, `.env`, run, test, common errors.
+- `docs/conventions.md` — coding conventions to follow when generating code.
+- `docs/keycloak-setup.md` — step-by-step Keycloak Admin Console setup.
+
 ## What this service is
 
 A **Backend-for-Frontend (BFF) authentication service** for a SPA (default origin `http://localhost:5173`). It fronts a **Keycloak** identity provider and owns an extended **user profile** in its own MySQL DB. Keycloak is the source of truth for identity/credentials/roles; this service adds registration orchestration, profile storage, and session management for the browser.

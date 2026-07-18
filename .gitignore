@@ -33,3 +33,18 @@ build/
 .vscode/
 
 .agents/
+
+### Local secrets ###
+.env
+!.env.example
+
+### Claude Code / agent state ###
+.claude/
+
+### Logs ###
+logs/
+*.log
+
+### OS files ###
+.DS_Store
+Thumbs.db

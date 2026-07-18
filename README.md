@@ -143,30 +143,13 @@ docker compose up -d      # keycloak (8081) + kc-db + app-db (3308)
 **3. Chạy app (cần JDK 21):**
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.10'
-$env:KEYCLOAK_BFF_CLIENT_SECRET   = '<secret auth-bff>'
-$env:KEYCLOAK_ADMIN_CLIENT_SECRET = '<secret auth-admin>'
 .\mvnw.cmd spring-boot:run
 ```
 > Máy mặc định JDK 17/1.8 — bắt buộc set `JAVA_HOME` sang JDK 21, nếu không build lỗi.
 
 **4. Test nhanh:** `register` → `201`; mở `/oauth2/authorization/keycloak` login → về SPA; `GET /api/auth/me` thấy username + `ROLE_USER`.
 
----
-
-## Cấu hình (env vars)
-
-`src/main/resources/application.yaml` — mọi giá trị có default dev, override bằng env var:
-
-| Biến | Ý nghĩa | Default |
-|------|---------|---------|
-| `APP_DB_URL` / `_USERNAME` / `_PASSWORD` | Profile MySQL | `jdbc:mysql://localhost:3308/authprofile` |
-| `KEYCLOAK_ISSUER_URI` | Issuer OIDC login | `http://localhost:8081/realms/capstone` |
-| `KEYCLOAK_BFF_CLIENT_ID` / `_SECRET` | Client đăng nhập | `auth-bff` |
-| `KEYCLOAK_SERVER_URL` / `KEYCLOAK_REALM` | Admin API | `http://localhost:8081` / `capstone` |
-| `KEYCLOAK_ADMIN_CLIENT_ID` / `_SECRET` | Client Admin API | `auth-admin` |
-| `APP_SPA_BASE_URL` | Origin SPA (CORS + redirect) | `http://localhost:5173` |
-
-> Secret trong `application.yaml` chỉ là **default dev** — production truyền qua env var.
+> Chi tiết dựng môi trường (Docker, biến cấu hình, lỗi thường gặp): xem [`docs/local-development.md`](docs/local-development.md).
 
 ---
 

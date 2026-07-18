@@ -1,11 +1,13 @@
 spring:
   application:
     name: AuthenticationService
+  config:
+    import: optional:file:.env[.properties]
 
   datasource:
-    url: ${APP_DB_URL:jdbc:mysql://localhost:3308/authprofile}
-    username: ${APP_DB_USERNAME:auth}
-    password: ${APP_DB_PASSWORD:auth}
+    url: ${APP_DB_URL}
+    username: ${APP_DB_USERNAME}
+    password: ${APP_DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -25,12 +27,12 @@ spring:
       client:
         provider:
           keycloak:
-            issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/capstone}
+            issuer-uri: ${KEYCLOAK_ISSUER_URI}
             user-name-attribute: preferred_username
         registration:
           keycloak:
-            client-id: ${KEYCLOAK_BFF_CLIENT_ID:auth-bff}
-            client-secret: ${KEYCLOAK_BFF_CLIENT_SECRET:cLfCX3Vud8HtX3EoJdOcqFHSVOm55HAG}
+            client-id: ${KEYCLOAK_BFF_CLIENT_ID}
+            client-secret: ${KEYCLOAK_BFF_CLIENT_SECRET}
             authorization-grant-type: authorization_code
             scope:
               - openid
@@ -40,16 +42,16 @@ spring:
 # Cấu hình gọi Keycloak Admin API (dùng cho /register)
 keycloak:
   admin:
-    server-url: ${KEYCLOAK_SERVER_URL:http://localhost:8081}
-    realm: ${KEYCLOAK_REALM:capstone}
-    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:auth-admin}
-    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:i4m2564khDQkDGfLwt8flJiRnAM5AVZO}
+    server-url: ${KEYCLOAK_SERVER_URL}
+    realm: ${KEYCLOAK_REALM}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
     default-role: ROLE_USER
 
 # Cấu hình riêng của ứng dụng
 app:
   spa:
-    base-url: ${APP_SPA_BASE_URL:http://localhost:5173}
+    base-url: ${APP_SPA_BASE_URL}
 
 logging:
   level:
